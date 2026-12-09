@@ -1,66 +1,81 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
+import { createElement } from "react";
 import SectionWrapper from "../components/SectionWrapper";
+import { skillCategories } from "../data/skills";
 
 export default function About() {
   return (
     <SectionWrapper id="about" label="About">
-      <div className="grid md:grid-cols-12 gap-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          className="md:col-span-7"
-        >
-          <h2 className="text-2xl md:text-3xl font-semibold text-fg">
-            Developer who cares about product polish.
-          </h2>
-
-          <p className="mt-4 text-muted/80 leading-relaxed">
-            I create full-stack apps with clean UI, strong API structure, and smooth
-            user experience. I love building real-world products like chat apps,
-            dashboards, and e-commerce flows.
-          </p>
-
-          <p className="mt-3 text-muted/80 leading-relaxed">
-            My focus: performance, maintainable code, and premium UI motion.
-          </p>
-        </motion.div>
-
-        <motion.div
+      <div className="grid gap-8 md:grid-cols-12">
+        <Motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           className="md:col-span-5"
         >
-          <div className="rounded-2xl border border-line bg-card p-6">
-            <p className="text-sm text-muted/70 uppercase tracking-[0.25em]">
-              Skills
-            </p>
+          <h3 className="text-2xl font-semibold text-fg md:text-3xl">
+            Developer focused on building meaningful digital experiences.
+          </h3>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {[
-                "JavaScript",
-                "React",
-                "Tailwind",
-                "Node.js",
-                "Express",
-                "MySql",
-                "MongoDB",
-                "JWT",
-                "REST APIs",
-                "Socket.io",
-              ].map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-line bg-card2 px-3 py-1 text-xs text-muted/90"
-                >
-                  {s}
+          <p className="mt-4 leading-relaxed text-muted/80">
+            I build modern web and mobile applications with a focus on clean
+            architecture, intuitive interfaces, and scalable solutions.
+          </p>
+
+          <div className="mt-6 space-y-3">
+            {[
+              "Clean & maintainable code",
+              "Scalable full-stack solutions",
+              "Pixel-perfect UI & smooth interactions",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <span className="text-muted">✦</span>
+                <span className="text-sm text-muted/90 md:text-base">
+                  {item}
                 </span>
+              </div>
+            ))}
+          </div>
+        </Motion.div>
+
+        <Motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="md:col-span-7"
+        >
+          <div className="rounded-2xl border border-line bg-card p-6">
+            <h3 className="text-sm uppercase tracking-[0.25em] text-muted/80">
+              Skills
+            </h3>
+
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {skillCategories.map((category) => (
+                <section key={category.name} aria-label={category.name}>
+                  <h4 className="text-xs font-medium uppercase tracking-wide text-muted">
+                    {category.name}
+                  </h4>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {category.skills.map(({ name, icon }) => (
+                      <li
+                        key={name}
+                        className="group inline-flex items-center gap-2 rounded-full border border-line bg-card2 px-3 py-2 text-xs text-fg transition-colors hover:border-accent/40"
+                      >
+                        {createElement(icon, {
+                          size: 14,
+                          "aria-hidden": true,
+                          className:
+                            "text-muted/70 transition-colors group-hover:text-accent",
+                        })}
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </SectionWrapper>
   );

@@ -1,5 +1,22 @@
 export const projects = [
   {
+    title: "Logixmart Website",
+    subtitle: "Professional Work • Corporate Website • Full-Stack Development",
+    description:
+      "Designed and developed the official Logixmart website, featuring company services, courses, career opportunities, and dynamic content management with a focus on performance, responsiveness, and user experience.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs",
+      "React Router",
+    ],
+    link: "https://logixmart.com",
+    github: "",
+    year: "2026",
+    status: "Completed",
+  },
+  {
     title: "Chat App",
     subtitle: "Real-time messaging JWT • Socket.io • MongoDB",
     description:

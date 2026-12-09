@@ -1,5 +1,4 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Download } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
 import MagneticButton from "../components/MagneticButton";
@@ -8,60 +7,63 @@ import resumePdf from "../assets/resume.pdf";
 export default function Resume() {
   return (
     <SectionWrapper id="resume" label="Resume">
-      <div className="grid md:grid-cols-12 gap-6 items-start">
-        <motion.div
+      <div className="grid items-start gap-6 md:grid-cols-12">
+        <Motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           className="md:col-span-7"
         >
-          <h2 className="text-2xl md:text-3xl font-semibold text-fg">
+          <h2 className="text-2xl font-semibold text-fg md:text-3xl">
             Resume — clean, verified & project-focused.
           </h2>
 
-          <p className="mt-4 text-muted/85 leading-relaxed">
+          <p className="mt-4 leading-relaxed text-muted/90">
             Download the latest version of my resume.
           </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3">
-            <a href={resumePdf} download="Jatin-Prajapati-Resume.pdf">
-              <MagneticButton className="w-full sm:w-auto">
-                <span className="flex items-center gap-2">
-                  <Download size={16} />
-                  Download Resume
-                </span>
-              </MagneticButton>
-            </a>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <MagneticButton
+              as="a"
+              href={resumePdf}
+              download="Jatin-Prajapati-Resume.pdf"
+              className="w-full sm:w-auto"
+            >
+              <span className="flex items-center gap-2">
+                <Download size={16} aria-hidden="true" />
+                Download Resume
+              </span>
+            </MagneticButton>
 
             <a
               href={resumePdf}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-line px-5 py-3 text-sm text-muted/90 hover:text-fg hover:bg-card transition w-full sm:w-auto text-center"
+              className="w-full rounded-full border border-line px-5 py-3 text-center text-sm text-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
             >
               View in New Tab
             </a>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           className="md:col-span-5"
         >
           <div className="rounded-3xl border border-line bg-card p-6">
-            <p className="text-xs uppercase tracking-[0.35em] text-muted/70">
+            <h3 className="text-xs uppercase tracking-[0.35em] text-muted/80">
               Highlights
-            </p>
+            </h3>
 
-            <ul className="mt-4 space-y-3 text-muted/85 text-sm leading-relaxed">
-              <li>• Full-stack apps with clean UI + strong backend</li>
-              <li>• Auth, APIs, database models, real-time messaging</li>
-              <li>• Production-like folder structure and scalability</li>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted/90">
+              <li>Full-stack apps with clean UI + strong backend</li>
+              <li>Auth, APIs, database models, real-time messaging</li>
+              <li>Production-like folder structure and scalability</li>
             </ul>
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </SectionWrapper>
   );

@@ -1,14 +1,27 @@
-import React from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import {
+  motion as Motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 
-export default function MagneticButton({ children, className = "", ...props }) {
+export default function MagneticButton({
+  as = "button",
+  children,
+  className = "",
+  disabled = false,
+  type = "button",
+  ...props
+}) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
 
   const sx = useSpring(x, { stiffness: 220, damping: 18 });
   const sy = useSpring(y, { stiffness: 220, damping: 18 });
 
   const onMove = (e) => {
+    if (reduceMotion || disabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
@@ -17,24 +30,26 @@ export default function MagneticButton({ children, className = "", ...props }) {
   };
 
   const onLeave = () => {
-    x.set(0);
-    y.set(0);
+    if (!reduceMotion) {
+      x.set(0);
+      y.set(0);
+    }
   };
 
+  const Component = as === "a" ? Motion.a : Motion.button;
+
   return (
-    <motion.button
-      style={{ x: sx, y: sy }}
+    <Component
+      style={reduceMotion ? undefined : { x: sx, y: sy }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      whileTap={{ scale: 0.98 }}
-      className={
-        "rounded-full border border-line bg-card2 px-5 py-3 text-sm " +
-        "text-fg backdrop-blur-md hover:bg-card transition " +
-        className
-      }
+      whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+      type={as === "button" ? type : undefined}
+      disabled={as === "button" ? disabled : undefined}
+      className={`rounded-full border border-accent bg-accent px-5 py-3 text-sm text-bg transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
       {...props}
     >
       {children}
-    </motion.button>
+    </Component>
   );
 }

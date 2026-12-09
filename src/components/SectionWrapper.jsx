@@ -1,12 +1,19 @@
-import React from "react";
 export default function SectionWrapper({ id, label, children }) {
   return (
-    <section id={id} className="relative py-20 md:py-28 scroll-mt-24">
-      <div className="mb-10 flex items-center gap-3">
-        <div className="h-[1px] w-10 bg-line" />
-        <p className="text-xs uppercase tracking-[0.35em] text-muted/70">
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      tabIndex={-1}
+      className="relative scroll-mt-24 py-12 md:py-16"
+    >
+      <div className="mb-6 flex items-center gap-3">
+        <div className="h-px w-10 bg-accent/60" />
+        <h2
+          id={`${id}-heading`}
+          className="text-xs uppercase tracking-[0.35em] text-accent"
+        >
           {label}
-        </p>
+        </h2>
       </div>
 
       {children}

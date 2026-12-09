@@ -1,220 +1,292 @@
-import React from "react";
-import { useTheme } from "../context/ThemeContext";
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion as Motion,
+  useReducedMotion,
+} from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "resume", label: "Resume" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
+const ACTIVE_SECTION_OFFSET = 128;
 
 export default function Navbar() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-
-  const ids = useMemo(() => links.map((l) => l.id), []);
+  const menuButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const drawerRef = useRef(null);
+  const restoreMenuFocusRef = useRef(true);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handler = () => {
-      const sections = ids
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
+    let frameId;
 
-      const pos = window.scrollY + 140;
+    const updateActiveSection = () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(() => {
+        const atPageBottom =
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
+        const nextActive =
+          (atPageBottom ? "contact" : undefined) ||
+          [...links]
+            .reverse()
+            .find(({ id }) => {
+              const section = document.getElementById(id);
+              return (
+                section &&
+                section.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET
+              );
+            })?.id;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const s = sections[i];
-        if (pos >= s.offsetTop) {
-          setActive(s.id);
-          break;
+        if (nextActive) {
+          setActive((currentActive) =>
+            currentActive === nextActive ? currentActive : nextActive
+          );
         }
+      });
+    };
+
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const menuButton = menuButtonRef.current;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !drawerRef.current) return;
+      const focusableElements = drawerRef.current.querySelectorAll(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement?.focus();
       }
     };
 
-    window.addEventListener("scroll", handler, { passive: true });
-    handler();
+    document.addEventListener("keydown", handleKeyDown);
 
-    return () => window.removeEventListener("scroll", handler);
-  }, [ids]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      if (restoreMenuFocusRef.current) menuButton?.focus();
+      restoreMenuFocusRef.current = true;
+    };
+  }, [open]);
 
   const jump = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const section = document.getElementById(id);
+    section?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+
+    if (open) {
+      restoreMenuFocusRef.current = false;
+      section?.focus({ preventScroll: true });
+    }
+
     setOpen(false);
   };
 
   return (
     <div className="sticky top-0 z-50">
-      <div className="mx-auto max-w-6xl px-4 md:px-6 pt-4">
-        <motion.nav
+      <div className="mx-auto max-w-6xl px-4 pt-4 md:px-6">
+        <Motion.nav
+          aria-label="Main navigation"
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between rounded-2xl border border-black/10 bg-white/70 backdrop-blur-xl px-4 py-3 shadow-sm"
+          className="flex items-center justify-between rounded-2xl border border-line bg-bg px-4 py-3 shadow-sm"
         >
-          {/* Logo */}
           <button
+            type="button"
             onClick={() => jump("home")}
-            className="text-sm tracking-wide text-black/90 hover:text-black transition"
+            aria-label="Jatin Prajapati, go to home"
+            className="text-left tracking-wide text-fg transition-colors hover:text-accent"
           >
-            <div className="text-[12px] font-bold">
-              <div className="bg-gradient-to-r from-black to-gray-250 bg-clip-text text-transparent">
-                Jatin Prajapati
-              </div>
-
-              <hr className="my-1 border-line" />
-
-              <span className="text-[14px] font-light text-muted/90">
-                Full Stack Developer
-              </span>
-            </div>
+            <span className="block text-xs font-bold">Jatin Prajapati</span>
+            <span className="my-1 block border-t border-line" />
+            <span className="block text-sm font-light text-muted">
+              Full Stack Developer
+            </span>
           </button>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1 relative">
-            {links.map((l) => (
+          <div className="relative hidden items-center gap-1 md:flex">
+            {links.map((link) => (
               <button
-                key={l.id}
-                onClick={() => jump(l.id)}
-                className={`relative rounded-full px-3 py-2 text-xs transition ${
-                  active === l.id
-                    ? "text-black"
-                    : "text-black/55 hover:text-black"
+                type="button"
+                key={link.id}
+                onClick={() => jump(link.id)}
+                aria-current={active === link.id ? "location" : undefined}
+                className={`relative rounded-full px-2 py-2 text-xs transition-colors lg:px-3 ${
+                  active === link.id
+                    ? "text-accent"
+                    : "text-muted hover:text-fg"
                 }`}
               >
-                {active === l.id && (
-                  <motion.span
+                {active === link.id && (
+                  <Motion.span
                     layoutId="active-pill"
-                    className="absolute inset-0 rounded-full bg-black/5"
+                    className="absolute inset-0 rounded-full bg-accent/10"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
-
                 <span className="relative z-10 flex items-center gap-2">
-                  {/* dot indicator */}
                   <span
-                    className={`h-1.5 w-1.5 rounded-full transition ${
-                      active === l.id ? "bg-black" : "bg-black/20"
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      active === link.id ? "bg-accent" : "bg-muted/40"
                     }`}
                   />
-                  {l.label}
+                  {link.label}
                 </span>
               </button>
             ))}
           </div>
 
-          {/* Right CTA + Mobile menu */}
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => jump("contact")}
-              className="hidden sm:inline-flex rounded-full bg-black text-white px-4 py-2 text-xs font-medium hover:opacity-90 transition"
+              className="hidden rounded-full bg-accent px-4 py-2 text-xs font-medium text-bg transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex"
             >
               Hire me
             </button>
             <button
-              onClick={toggleTheme}
-              className="rounded-full border border-line bg-bg px-3 py-2 hover:bg-card transition"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
-
-            <button
+              ref={menuButtonRef}
+              type="button"
               onClick={() => setOpen(true)}
-              className="md:hidden rounded-full border border-black/10 bg-white px-3 py-2 hover:bg-black/5 transition"
-              aria-label="Open menu"
+              className="min-h-11 min-w-11 rounded-full border border-line bg-card px-3 py-2 text-fg hover:bg-card2 md:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              <Menu size={18} />
+              <Menu size={18} aria-hidden="true" />
             </button>
           </div>
-        </motion.nav>
+        </Motion.nav>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop */}
-            <motion.div
+            <Motion.div
+              aria-hidden="true"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/30 z-50"
+              className="fixed inset-0 z-50 bg-black/40"
               onClick={() => setOpen(false)}
             />
-
-            {/* Drawer Panel */}
-            <motion.div
+            <Motion.div
+              ref={drawerRef}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="mobile-menu-title"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 280, damping: 28 }}
-              className="fixed top-0 right-0 h-full w-[85%] max-w-sm z-50 bg-white border-l border-black/10 shadow-2xl"
+              className="fixed right-0 top-0 z-50 h-full w-[85%] max-w-sm border-l border-line bg-bg text-fg shadow-2xl"
             >
-              <div className="p-4 flex items-center justify-between border-b border-black/10">
-                <p className="text-sm font-medium text-black">Menu</p>
+              <div className="flex items-center justify-between border-b border-line p-4">
+                <h2 id="mobile-menu-title" className="text-sm font-medium">
+                  Menu
+                </h2>
                 <button
+                  ref={closeButtonRef}
+                  type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-full border border-black/10 bg-white p-2 hover:bg-black/5 transition"
-                  aria-label="Close menu"
+                  className="rounded-full border border-line bg-card p-2 hover:bg-card2"
+                  aria-label="Close navigation menu"
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="p-4">
-                <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-3">
-                  {links.map((l) => (
+              <nav aria-label="Mobile navigation" className="p-4">
+                <div className="rounded-2xl border border-line bg-card p-3">
+                  {links.map((link) => (
                     <button
-                      key={l.id}
-                      onClick={() => jump(l.id)}
-                      className={`w-full text-left flex items-center justify-between px-3 py-3 rounded-xl transition ${
-                        active === l.id
-                          ? "bg-black text-white"
-                          : "text-black/75 hover:bg-black/5"
+                      type="button"
+                      key={link.id}
+                      onClick={() => jump(link.id)}
+                      aria-current={active === link.id ? "location" : undefined}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-colors ${
+                        active === link.id
+                          ? "bg-accent text-bg"
+                          : "text-muted hover:bg-card2 hover:text-fg"
                       }`}
                     >
                       <span className="flex items-center gap-3">
                         <span
+                          aria-hidden="true"
                           className={`h-2 w-2 rounded-full ${
-                            active === l.id ? "bg-white" : "bg-black/25"
+                            active === link.id ? "bg-bg" : "bg-muted/40"
                           }`}
                         />
-                        <span className="text-sm">{l.label}</span>
+                        <span className="text-sm">{link.label}</span>
                       </span>
-
-                      <span className="text-xs opacity-60">↵</span>
+                      <span aria-hidden="true" className="text-xs opacity-60">
+                        ↵
+                      </span>
                     </button>
                   ))}
                 </div>
 
                 <div className="mt-4 flex flex-col gap-2">
                   <button
+                    type="button"
                     onClick={() => jump("contact")}
-                    className="rounded-2xl bg-black text-white px-4 py-3 text-sm font-medium hover:opacity-90 transition"
+                    className="rounded-2xl bg-accent px-4 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Let’s Talk
                   </button>
-
                   <button
+                    type="button"
                     onClick={() => jump("projects")}
-                    className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm text-black/80 hover:bg-black/5 transition"
+                    className="rounded-2xl border border-line bg-card px-4 py-3 text-sm text-fg hover:bg-card2"
                   >
                     View Work
                   </button>
                 </div>
 
-                <p className="mt-6 text-xs text-black/45 leading-relaxed">
+                <p className="mt-6 text-xs leading-relaxed text-muted">
                   Clean UI, premium motion, strong backend.
                 </p>
-              </div>
-            </motion.div>
+              </nav>
+            </Motion.div>
           </>
         )}
       </AnimatePresence>

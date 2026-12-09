@@ -1,27 +1,27 @@
+@config "../tailwind.config.js";
 @import "tailwindcss";
-@tailwind utilities;
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: rgb(var(--bg));
 }
 
-/* THEME TOKENS */
-html.light {
-  --bg: 245 245 247; /* #F5F5F7 */
-  --fg: 11 11 12; /* #0B0B0C */
-  --muted: 63 63 70; /* gray-ish */
-  --line: 0 0 0 / 0.1;
-  --card: 0 0 0 / 0.03;
-  --card2: 0 0 0 / 0.05;
-}
-
-html.dark {
+/* DARK-ONLY DESIGN TOKENS */
+:root {
   --bg: 11 11 12; /* #0B0B0C */
   --fg: 245 245 247; /* #F5F5F7 */
   --muted: 161 161 170; /* gray-ish */
   --line: 255 255 255 / 0.12;
   --card: 255 255 255 / 0.04;
   --card2: 255 255 255 / 0.06;
+  --danger: 248 113 113;
+  --accent: 16 185 129;
+  --accent-hover: 52 211 153;
+  --particle-rgb: var(--accent);
+  --particle-opacity: 0.72;
+  --particle-line-opacity: 0.24;
+  --particle-glow-opacity: 0.14;
 }
 
 body {
@@ -36,6 +36,51 @@ body {
   color: rgb(var(--bg));
 }
 
+.hero-highlight {
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    rgb(var(--fg)),
+    rgb(var(--accent)),
+    rgb(var(--fg))
+  );
+  background-position: 0% 50%;
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: hero-highlight-shift 8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-highlight-shift {
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@layer base {
+  :where(
+    html,
+    body,
+    body [class*="bg-"],
+    body [class*="text-"],
+    body [class*="border-"],
+    button,
+    a,
+    input,
+    textarea
+  ) {
+    transition-property: background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
 /* scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -46,4 +91,24 @@ body {
 ::-webkit-scrollbar-thumb {
   background: rgba(125, 125, 125, 0.35);
   border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-highlight {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }
