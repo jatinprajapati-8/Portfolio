@@ -87,6 +87,9 @@ Certifications, Contact, and Footer.
   density, and visibility/reduced-motion controls.
 - `src/components/SectionWrapper.jsx`: consistent section spacing and accessible
   section heading.
+- `src/components/ScrollControls.jsx`: lightweight `2px` top reading-progress
+  bar (driven via `requestAnimationFrame` + ref transform) and safe-area-aware
+  Back-to-Top button.
 - `src/data/projects.js`: project card text, tags, dates, status, and links.
 - `src/data/experience.js`: verified LinkedIn professional experience entries
   and the LinkedIn profile URL. Entries contain role, company, employment type,
@@ -128,12 +131,12 @@ such as `bg-bg`, `text-fg`, and `border-line`.
 
 ## Spacing and Scroll Behavior
 
-- `SectionWrapper` centrally controls the shared section rhythm: `py-12` on
-  small screens and `md:py-16` on larger screens, with a `mb-6` heading gap.
+- `SectionWrapper` centrally controls the shared section rhythm: `py-10` on
+  small screens and `md:py-16` on larger screens, with a `mb-5 md:mb-6` heading gap.
   About, Experience, Projects, Resume, Certifications, and Contact inherit this
   spacing without section-specific overrides.
-- Home uses a tighter, content-specific rhythm: `pt-12 md:pt-16`, `pb-6 md:pb-8`,
-  `py-10 md:py-12` inside its hero card, and a smaller scroll-indicator gap.
+- Home uses a tighter, content-specific rhythm: `pt-6 md:pt-16`, `pb-6 md:pb-8`,
+  `py-7 md:py-12` inside its hero card, and a smaller scroll-indicator gap.
 - Section anchors retain `scroll-mt-24` (96px), which keeps their heading below
   the sticky Navbar. The active-section detector uses a 128px threshold so the
   next section does not activate too early. It also selects Contact at the

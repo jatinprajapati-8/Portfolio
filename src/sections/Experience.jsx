@@ -17,11 +17,11 @@ function ExperienceCard({ entry, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ delay: index * 0.06 }}
-      className="rounded-3xl border border-line bg-card p-6 md:p-7"
+      className="rounded-2xl border border-line bg-card p-5 md:rounded-3xl md:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h4 id={headingId} className="text-xl font-semibold text-fg">
+          <h4 id={headingId} className="text-lg font-semibold text-fg md:text-xl">
             {entry.role}
           </h4>
           <p className="mt-1 text-sm text-muted/90">{entry.company}</p>
@@ -58,7 +58,7 @@ function ExperienceCard({ entry, index }) {
         <p className="mt-2 text-sm text-muted/80">{entry.location}</p>
       )}
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2 md:mt-5">
         {entry.skills.map((skill) => (
           <span
             key={skill}

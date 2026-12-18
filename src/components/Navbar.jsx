@@ -186,7 +186,7 @@ export default function Navbar() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setOpen(true)}
-              className="min-h-11 min-w-11 rounded-full border border-line bg-card px-3 py-2 text-fg hover:bg-card2 md:hidden"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-card text-fg hover:bg-card2 md:hidden"
               aria-label="Open navigation menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -218,7 +218,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 280, damping: 28 }}
-              className="fixed right-0 top-0 z-50 h-full w-[85%] max-w-sm border-l border-line bg-bg text-fg shadow-2xl"
+              className="fixed right-0 top-0 z-50 h-full w-[85%] max-w-sm overflow-y-auto border-l border-line bg-bg text-fg shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-line p-4">
                 <h2 id="mobile-menu-title" className="text-sm font-medium">
@@ -228,7 +228,7 @@ export default function Navbar() {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-full border border-line bg-card p-2 hover:bg-card2"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-card hover:bg-card2"
                   aria-label="Close navigation menu"
                 >
                   <X size={18} aria-hidden="true" />

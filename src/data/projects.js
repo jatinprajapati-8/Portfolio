@@ -20,7 +20,7 @@ export const projects = [
     title: "Chat App",
     subtitle: "Real-time messaging JWT • Socket.io • MongoDB",
     description:
-      "A real-time chat application with authentication, chats, messages, and database persistence.",
+      "A real-time chat web application built with React, Node.js, Express, Socket.io, JWT authentication, and MongoDB for persistent messaging.",
     tags: ["React", "Node", "Express", "JWT", "MongoDB", "Socket.io"],
     link: "#",
     github: "https://github.com/jatinprajapati-8/Chat_App_Frontend",
@@ -32,7 +32,7 @@ export const projects = [
     title: "E-Commerce",
     subtitle: "Cart • Checkout flow • Admin ready",
     description:
-      "E-commerce experience with product listing, cart system, and scalable backend architecture.",
+      "A full-stack e-commerce web application built with React, Redux, Node.js, Express, JWT authentication, and MongoDB featuring product listings, cart, and checkout flow.",
     tags: ["React", "Redux", "Node", "Express", "JWT", "MongoDB"],
     link: "#",
     github: "https://github.com/jatinprajapati-8/E-Commerce",
@@ -45,7 +45,7 @@ export const projects = [
     title: "Blog Platform",
     subtitle: "CRUD • Auth • Clean dashboard",
     description:
-      "A blog platform where users can create, edit and manage posts with authentication and a clean UI.",
+      "A full-stack blog platform built with React, Node.js, Firebase, and Google authentication where users can create, edit, and manage posts.",
     tags: ["React", "Node", "FireBase", "GoogleAuth"],
     link: "https://nesthub.vercel.app",
     github: "https://github.com/jatinprajapati-8/Nest",

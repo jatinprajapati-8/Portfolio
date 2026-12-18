@@ -66,10 +66,11 @@ export default function Contact() {
           </h2>
 
           <p className="mt-4 leading-relaxed text-muted/90">
-            Have an idea in mind? Let's turn it into something meaningful."
+            Have a web development, mobile app development, or backend
+            development project in mind? Let's turn it into something meaningful.
           </p>
 
-          <div className="mt-6 rounded-3xl border border-line bg-card p-6">
+          <div className="mt-6 rounded-2xl border border-line bg-card p-5 md:rounded-3xl md:p-6">
             <h3 className="text-xs uppercase tracking-[0.35em] text-muted/80">
               Quick Info
             </h3>
@@ -119,7 +120,7 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.25 }}
           onSubmit={onSubmit}
           aria-label="Send a message"
-          className="space-y-4 rounded-3xl border border-line bg-card p-6 md:col-span-7 md:p-7"
+          className="space-y-4 rounded-2xl border border-line bg-card p-5 md:col-span-7 md:rounded-3xl md:p-7"
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div>
@@ -132,9 +133,10 @@ export default function Contact() {
               <input
                 required
                 autoComplete="name"
+                enterKeyHint="next"
                 id="contact-name"
                 name="name"
-                className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-sm"
               />
             </div>
             <div>
@@ -147,10 +149,11 @@ export default function Contact() {
               <input
                 required
                 autoComplete="email"
+                enterKeyHint="next"
                 id="contact-email"
                 name="email"
                 type="email"
-                className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-sm"
               />
             </div>
           </div>
@@ -164,10 +167,11 @@ export default function Contact() {
             </label>
             <textarea
               required
+              enterKeyHint="send"
               id="contact-message"
               name="message"
               rows={5}
-              className="w-full resize-y rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+              className="w-full resize-y rounded-2xl border border-line bg-bg px-4 py-3 text-base text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-sm"
             />
           </div>
 

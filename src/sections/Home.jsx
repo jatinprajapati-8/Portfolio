@@ -1,7 +1,6 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Atom } from "lucide-react";
 import MagneticButton from "../components/MagneticButton";
-import { skillCategories } from "../data/skills";
 import me from "../assets/me.jpeg";
 
 const headlineWords = [
@@ -30,10 +29,6 @@ const wordVariants = {
   },
 };
 
-const mobileSkill = skillCategories
-  .find((category) => category.name === "Mobile App Development")
-  ?.skills.find((skill) => skill.name === "React Native");
-
 export default function Home() {
   const reduceMotion = useReducedMotion();
   const initial = reduceMotion ? false : "hidden";
@@ -43,9 +38,9 @@ export default function Home() {
       id="home"
       aria-labelledby="home-heading"
       tabIndex={-1}
-      className="scroll-mt-24 pb-6 pt-12 md:pb-8 md:pt-16"
+      className="scroll-mt-24 pb-6 pt-6 md:pb-8 md:pt-16"
     >
-      <div className="relative overflow-hidden rounded-[32px] border border-line bg-gradient-to-b from-card to-card2">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-card to-card2 md:rounded-[32px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -54,8 +49,8 @@ export default function Home() {
           <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-card opacity-70 blur-3xl" />
         </div>
 
-        <div className="relative px-6 py-10 md:px-12 md:py-12">
-          <div className="grid items-center gap-8 md:grid-cols-12">
+        <div className="relative px-5 py-7 md:px-12 md:py-12">
+          <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-8">
               <Motion.div
                 initial={initial}
@@ -78,11 +73,11 @@ export default function Home() {
 
               <Motion.h1
                 id="home-heading"
-                aria-label="I build clean, fast & scalable web products."
+                aria-label="I turn ideas into impactful digital experiences."
                 initial={initial}
                 animate="visible"
                 variants={headlineVariants}
-                className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-fg md:text-6xl"
+                className="mt-4 max-w-4xl text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-fg sm:text-4xl md:mt-5 md:text-6xl md:leading-[1.05]"
               >
                 {headlineWords.map((word, index) => (
                   <Motion.span
@@ -112,11 +107,11 @@ export default function Home() {
                     },
                   },
                 }}
-                className="mt-6 max-w-2xl text-base leading-relaxed text-muted/90 md:text-md"
+                className="mt-4 max-w-2xl text-sm leading-relaxed text-muted/90 sm:text-base md:mt-6"
               >
                 <p>
-                  React.js · React Native · Node.js · Express · MongoDB · REST
-                  APIs · Real-time Systems.
+                  Software Developer &amp; Full-Stack Engineer. React.js · React
+                  Native · Node.js · Express · MongoDB · REST APIs.
                 </p>
                 <p className="mt-1">
                   Clean architecture, thoughtful design, and seamless digital
@@ -138,7 +133,7 @@ export default function Home() {
                     },
                   },
                 }}
-                className="mt-8 flex flex-col gap-3 sm:flex-row"
+                className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8"
               >
                 <MagneticButton
                   onClick={() =>

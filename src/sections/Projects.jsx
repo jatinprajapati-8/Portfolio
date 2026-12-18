@@ -10,7 +10,7 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ delay: index * 0.06 }}
-      className="group rounded-3xl border border-line bg-card p-6 transition-colors hover:border-accent/35 hover:bg-card2 md:p-7"
+      className="group rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/35 hover:bg-card2 md:rounded-3xl md:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -27,7 +27,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title}: frontend repository`}
-              className="rounded-full border border-line bg-bg p-2 text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent active:scale-95"
             >
               <Github size={16} aria-hidden="true" />
             </a>
@@ -39,7 +39,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title}: backend repository`}
-              className="rounded-full border border-line bg-bg p-2 text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent active:scale-95"
             >
               <Server size={16} aria-hidden="true" />
             </a>
@@ -51,7 +51,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title}: live demo`}
-              className="rounded-full border border-line bg-bg p-2 text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg text-muted/80 transition hover:border-accent/40 hover:bg-card hover:text-accent active:scale-95"
             >
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -59,9 +59,9 @@ function ProjectCard({ project, index }) {
         </div>
       </div>
 
-      <p className="mt-5 leading-relaxed text-muted/90">{project.description}</p>
+      <p className="mt-4 text-sm leading-relaxed text-muted/90 md:mt-5 md:text-base">{project.description}</p>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2 md:mt-6">
         {project.tags.map((tag) => (
           <span
             key={tag}

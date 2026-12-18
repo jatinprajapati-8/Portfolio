@@ -13,7 +13,7 @@ export default function Certifications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ delay: i * 0.05 }}
-            className="rounded-3xl border border-line bg-card p-6 transition-colors hover:border-accent/35 hover:bg-card2"
+            className="rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/35 hover:bg-card2 md:rounded-3xl md:p-6"
           >
             <p className="text-lg font-semibold text-fg">{c.name}</p>
             <p className="mt-2 text-sm text-muted/80">{c.org}</p>

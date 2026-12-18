@@ -19,10 +19,12 @@ export default function Resume() {
           </h2>
 
           <p className="mt-4 leading-relaxed text-muted/90">
-            Download the latest version of my resume.
+            Download the latest version of my resume covering software
+            development, web application development, and mobile application
+            development.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-7">
             <MagneticButton
               as="a"
               href={resumePdf}
@@ -52,7 +54,7 @@ export default function Resume() {
           viewport={{ once: true, amount: 0.25 }}
           className="md:col-span-5"
         >
-          <div className="rounded-3xl border border-line bg-card p-6">
+          <div className="rounded-2xl border border-line bg-card p-5 md:rounded-3xl md:p-6">
             <h3 className="text-xs uppercase tracking-[0.35em] text-muted/80">
               Highlights
             </h3>

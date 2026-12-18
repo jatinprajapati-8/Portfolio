@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ParticleNetwork from "./components/ParticleNetwork";
+import ScrollControls from "./components/ScrollControls";
 
 import Home from "./sections/Home";
 import About from "./sections/About";
@@ -21,6 +22,7 @@ export default function App() {
         Skip to content
       </a>
       <div className="relative isolate min-h-screen bg-bg text-fg">
+        <ScrollControls />
         <ParticleNetwork />
 
         <div className="relative z-10">

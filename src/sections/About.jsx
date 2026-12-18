@@ -6,7 +6,7 @@ import { skillCategories } from "../data/skills";
 export default function About() {
   return (
     <SectionWrapper id="about" label="About">
-      <div className="grid gap-8 md:grid-cols-12">
+      <div className="grid gap-6 md:grid-cols-12 md:gap-8">
         <Motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -18,8 +18,12 @@ export default function About() {
           </h3>
 
           <p className="mt-4 leading-relaxed text-muted/80">
-            I build modern web and mobile applications with a focus on clean
-            architecture, intuitive interfaces, and scalable solutions.
+            I’m Jatin Prajapati, a Software Engineer and JavaScript Developer
+            with experience in both frontend and backend development. I build
+            modern web and mobile applications using React, React Native, and
+            TypeScript, along with backend technologies such as Node.js,
+            Express.js, MongoDB, and MySQL. I also work with REST APIs to build
+            reliable and scalable application experiences.
           </p>
 
           <div className="mt-6 space-y-3">
@@ -44,7 +48,7 @@ export default function About() {
           viewport={{ once: true, amount: 0.3 }}
           className="md:col-span-7"
         >
-          <div className="rounded-2xl border border-line bg-card p-6">
+          <div className="rounded-2xl border border-line bg-card p-5 md:p-6">
             <h3 className="text-sm uppercase tracking-[0.25em] text-muted/80">
               Skills
             </h3>
