@@ -1,12 +1,18 @@
-import { useState } from "react";
-import { motion as Motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion as Motion,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Briefcase,
+  CheckCircle2,
   Linkedin,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
+  X,
 } from "lucide-react";
 import SectionWrapper from "../components/SectionWrapper";
 import MagneticButton from "../components/MagneticButton";
@@ -18,7 +24,30 @@ const linkClass =
 export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [submission, setSubmission] = useState(null);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const doneButtonRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const sheetApi = import.meta.env.VITE_SHEET_API;
+
+  useEffect(() => {
+    if (!showSuccess) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    document.body.style.overflow = "hidden";
+    doneButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setShowSuccess(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [showSuccess]);
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -52,6 +81,7 @@ export default function Contact() {
       }
 
       setSubmission({ type: "success", message: "Message sent successfully." });
+      setShowSuccess(true);
       form.reset();
     } catch (error) {
       console.error("Contact form submission failed:", error);
@@ -239,6 +269,71 @@ export default function Contact() {
           </div>
         </Motion.form>
       </div>
+
+      <AnimatePresence>
+        {showSuccess && (
+          <Motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setShowSuccess(false)}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          >
+            <Motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-success-title"
+              aria-describedby="contact-success-desc"
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }
+              }
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative w-full max-w-sm rounded-3xl border border-line bg-bg p-6 text-center shadow-2xl md:p-7"
+            >
+              <button
+                type="button"
+                onClick={() => setShowSuccess(false)}
+                aria-label="Close confirmation dialog"
+                className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-muted transition-colors active:scale-95 [@media(hover:hover)]:hover:border-accent/40 [@media(hover:hover)]:hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+
+              <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-accent/35 bg-accent/10 text-accent">
+                <CheckCircle2 size={28} aria-hidden="true" />
+              </div>
+
+              <h3
+                id="contact-success-title"
+                className="mt-4 text-xl font-semibold text-fg"
+              >
+                Message Sent!
+              </h3>
+
+              <p
+                id="contact-success-desc"
+                className="mt-2 text-sm leading-relaxed text-muted"
+              >
+                Thanks for reaching out. I&apos;ve received your message and
+                usually respond within 24 hours.
+              </p>
+
+              <button
+                ref={doneButtonRef}
+                type="button"
+                onClick={() => setShowSuccess(false)}
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-colors active:scale-[0.98] [@media(hover:hover)]:hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Done
+              </button>
+            </Motion.div>
+          </Motion.div>
+        )}
+      </AnimatePresence>
     </SectionWrapper>
   );
 }
