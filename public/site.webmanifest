@@ -1,0 +1,26 @@
+{
+  "name": "Jatin Prajapati | Software Developer",
+  "short_name": "Jatin Prajapati",
+  "description": "Portfolio of Jatin Prajapati, a full-stack software developer specializing in React.js, React Native, Node.js, Express, and MongoDB.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

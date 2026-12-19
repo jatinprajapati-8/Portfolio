@@ -7,7 +7,7 @@ export const certifications = [
   {
     name: "Web Dev Workshop",
     org: "Google Developer Groups",
-    year: "Feb. 2025.",
+    year: "Feb. 2025",
   },
   {
     name: "ReactJS",
@@ -17,7 +17,7 @@ export const certifications = [
   {
     name: "Machine Learning for Data Science Projects",
     org: "IBM SkillsBuild",
-    year: "sep. 2025",
+    year: "Sep. 2025",
   },
   {
     name: "Angular",

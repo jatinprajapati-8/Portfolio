@@ -85,8 +85,8 @@ export default function Experience() {
         <a
           href={linkedinProfileUrl}
           target="_blank"
-          rel="noreferrer"
-          className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-muted transition-colors [@media(hover:hover)]:hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           View LinkedIn profile
           <ExternalLink size={14} aria-hidden="true" />

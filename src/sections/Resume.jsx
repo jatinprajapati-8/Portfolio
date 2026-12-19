@@ -14,9 +14,9 @@ export default function Resume() {
           viewport={{ once: true, amount: 0.25 }}
           className="md:col-span-7"
         >
-          <h2 className="text-2xl font-semibold text-fg md:text-3xl">
-            Resume — clean, verified & project-focused.
-          </h2>
+          <h3 className="text-2xl font-semibold text-fg md:text-3xl">
+            Resume — clean, verified &amp; project-focused.
+          </h3>
 
           <p className="mt-4 leading-relaxed text-muted/90">
             Download the latest version of my resume covering software
@@ -40,8 +40,8 @@ export default function Resume() {
             <a
               href={resumePdf}
               target="_blank"
-              rel="noreferrer"
-              className="w-full rounded-full border border-line px-5 py-3 text-center text-sm text-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line px-5 py-3 text-center text-sm text-muted transition-colors [@media(hover:hover)]:hover:border-accent/40 [@media(hover:hover)]:hover:bg-accent/5 [@media(hover:hover)]:hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
             >
               View in New Tab
             </a>

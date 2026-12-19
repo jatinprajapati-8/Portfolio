@@ -13,11 +13,11 @@ export default function Certifications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ delay: i * 0.05 }}
-            className="rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/35 hover:bg-card2 md:rounded-3xl md:p-6"
+            className="rounded-2xl border border-line bg-card p-5 transition-colors [@media(hover:hover)]:hover:border-accent/35 [@media(hover:hover)]:hover:bg-card2 md:rounded-3xl md:p-6"
           >
-            <p className="text-lg font-semibold text-fg">{c.name}</p>
-            <p className="mt-2 text-sm text-muted/80">{c.org}</p>
-            <p className="mt-1 text-xs text-muted/80 uppercase tracking-[0.25em]">
+            <h3 className="text-lg font-semibold text-fg">{c.name}</h3>
+            <p className="mt-2 text-sm text-muted/85">{c.org}</p>
+            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted/80">
               {c.year}
             </p>
           </Motion.article>

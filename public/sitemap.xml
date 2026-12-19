@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://jatinprajapati-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jatinprajapati-portfolio.vercel.app/og-image.jpg</image:loc>
+      <image:title>Jatin Prajapati - Full-Stack Software Developer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jatinprajapati-portfolio.vercel.app/tech-stack-infographic-1200x630.webp</image:loc>
+      <image:title>Full-Stack Developer Tech Stack and Workflow Infographic</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jatinprajapati-portfolio.vercel.app/tech-stack-infographic-1080x1350.webp</image:loc>
+      <image:title>Full-Stack Developer Tech Stack Infographic Vertical</image:title>
+    </image:image>
   </url>
 </urlset>

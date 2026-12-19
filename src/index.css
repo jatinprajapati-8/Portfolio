@@ -27,7 +27,12 @@ html {
 body {
   background: rgb(var(--bg));
   color: rgb(var(--fg));
-  font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", Inter,
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "SF Pro Display",
+    Inter,
     Arial;
 }
 
@@ -111,4 +116,16 @@ body {
     animation: none;
     background-position: 50% 50%;
   }
+}
+
+/* Hide scrollbar across all devices while keeping scrolling enabled */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }

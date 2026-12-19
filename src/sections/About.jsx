@@ -14,16 +14,15 @@ export default function About() {
           className="md:col-span-5"
         >
           <h3 className="text-2xl font-semibold text-fg md:text-3xl">
-            Developer focused on building meaningful digital experiences.
+            JavaScript &amp; TypeScript developer focused on reliable products.
           </h3>
 
-          <p className="mt-4 leading-relaxed text-muted/80">
-            I’m Jatin Prajapati, a Software Engineer and JavaScript Developer
-            with experience in both frontend and backend development. I build
-            modern web and mobile applications using React, React Native, and
-            TypeScript, along with backend technologies such as Node.js,
-            Express.js, MongoDB, and MySQL. I also work with REST APIs to build
-            reliable and scalable application experiences.
+          <p className="mt-4 text-base leading-relaxed text-muted/90">
+            I&apos;m Jatin Prajapati, a software engineer and MERN stack
+            developer building modern websites, custom web applications, and
+            React Native mobile apps. I combine clean React and TypeScript
+            frontends with secure Node.js, Express.js, REST API, MongoDB, and
+            MySQL backends so products stay fast and easy to maintain.
           </p>
 
           <div className="mt-6 space-y-3">
@@ -63,7 +62,7 @@ export default function About() {
                     {category.skills.map(({ name, icon }) => (
                       <li
                         key={name}
-                        className="group inline-flex items-center gap-2 rounded-full border border-line bg-card2 px-3 py-2 text-xs text-fg transition-colors hover:border-accent/40"
+                        className="group inline-flex items-center gap-2 rounded-full border border-line bg-card2 px-3 py-2 text-xs text-fg transition-colors [@media(hover:hover)]:hover:border-accent/40"
                       >
                         {createElement(icon, {
                           size: 14,
